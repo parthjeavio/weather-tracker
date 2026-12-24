@@ -19,10 +19,9 @@ Not in the first version: multi-day forecast, accounts, saved places, maps, aler
 
 ## Commands
 
-No app code exists yet. Create these npm scripts when scaffolding, and correct this list if they differ.
-
 - `npm run dev`: local server
 - `npm run build`: type check and production build
+- `npm run preview`: serve the production build
 - `npm test -- --run`: all tests once
 - `npm test -- --run src/api/weather.test.ts`: one file
 
@@ -33,6 +32,7 @@ Before calling a change done, run the build and the tests for what you changed.
 - `src/api/`: the only place that calls Open-Meteo. Converts responses to our own types.
 - `src/components/`: UI. Never calls `fetch` directly.
 - `src/lib/`: pure helpers, such as weather code to label and icon.
+- `.github/workflows/site.yml`: tests every pull request, publishes `main` to GitHub Pages.
 
 ## Weather data: Open-Meteo
 
@@ -45,7 +45,8 @@ This app is non-commercial, which the free tier requires: no ads, no subscriptio
 Easy to get wrong:
 - Always send `timezone=auto`. The default is GMT, which gives the wrong "today" for most places.
 - Returned times are local to the place and carry no offset. Do not pass them to `new Date()` as if they were the visitor's time.
-- Search needs at least 2 characters, and 2 match exact names only. Start at 3, debounce by about 300 ms, and cancel stale requests.
+- Search needs at least 2 characters, and 2 match exact names only. Search from 3 while typing (2 on Enter, for names such as 東京), debounce by about 300 ms, and cancel stale requests.
+- The API reads "London UK" as one name and finds nothing. `searchPlaces` then retries with the last words as the region or country.
 - Treat a missing `results` field as "no matches". Empty fields such as `admin1` are omitted.
 - Errors are HTTP 400 with `{"error": true, "reason": "…"}`.
 - `weather_code` is a WMO code. Give unknown codes a neutral fallback.

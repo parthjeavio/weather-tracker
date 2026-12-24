@@ -2,8 +2,8 @@
 
 export const springfields = {
   results: [
-    { id: 1, name: 'Springfield', latitude: 39.8, longitude: -89.64, admin1: 'Illinois', admin2: 'Sangamon', country: 'United States' },
-    { id: 2, name: 'Springfield', latitude: 37.21, longitude: -93.3, admin1: 'Missouri', country: 'United States' },
+    { id: 1, name: 'Springfield', latitude: 39.8, longitude: -89.64, admin1: 'Illinois', admin2: 'Sangamon', country: 'United States', country_code: 'US' },
+    { id: 2, name: 'Springfield', latitude: 37.21, longitude: -93.3, admin1: 'Missouri', country: 'United States', country_code: 'US' },
   ],
 }
 

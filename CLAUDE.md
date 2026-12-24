@@ -46,6 +46,7 @@ Easy to get wrong:
 - Always send `timezone=auto`. The default is GMT, which gives the wrong "today" for most places.
 - Returned times are local to the place and carry no offset. Do not pass them to `new Date()` as if they were the visitor's time.
 - Search needs at least 2 characters, and 2 match exact names only. Search from 3 while typing (2 on Enter, for names such as 東京), debounce by about 300 ms, and cancel stale requests.
+- The API reads "London UK" as one name and finds nothing. `searchPlaces` then retries with the last words as the region or country.
 - Treat a missing `results` field as "no matches". Empty fields such as `admin1` are omitted.
 - Errors are HTTP 400 with `{"error": true, "reason": "…"}`.
 - `weather_code` is a WMO code. Give unknown codes a neutral fallback.
